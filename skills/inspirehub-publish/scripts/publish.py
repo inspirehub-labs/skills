@@ -150,8 +150,8 @@ def main():
     # upload command
     up = sub.add_parser("upload", help="Upload an HTML file")
     up.add_argument("file", help="Path to HTML file")
-    up.add_argument("--title", help="Work title")
-    up.add_argument("--prompt", help="Work description")
+    up.add_argument("--title", help="Work title (auto-extracted from HTML if omitted)")
+    up.add_argument("--prompt", help="Work description (auto-extracted from HTML if omitted)")
 
     # publish command
     pub = sub.add_parser("publish", help="Publish a work")
@@ -164,8 +164,8 @@ def main():
     # upload-and-publish command
     uap = sub.add_parser("upload-and-publish", help="Upload and publish in one step")
     uap.add_argument("file", help="Path to HTML file")
-    uap.add_argument("--title", help="Work title")
-    uap.add_argument("--prompt", help="Work description")
+    uap.add_argument("--title", help="Work title (auto-extracted from HTML if omitted)")
+    uap.add_argument("--prompt", help="Work description (auto-extracted from HTML if omitted)")
     uap.add_argument("--path", help="URL path/slug")
     uap.add_argument("--subdomain-id", help="Subdomain ID")
 

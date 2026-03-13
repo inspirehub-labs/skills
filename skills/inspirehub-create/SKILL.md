@@ -80,6 +80,23 @@ NEVER produce generic "AI slop": cookie-cutter layouts, predictable patterns, ov
 - WebGL: max 1-2 init attempts with 800-1500ms timeout. Handle shader/context failures with immediate fallback.
 - Dispose geometries/materials/textures on stop or fatal error.
 
+## InspireHub Metadata Embedding (Mandatory)
+
+Every generated HTML MUST include these meta tags inside `<head>` for seamless integration with InspireHub's upload pipeline:
+
+```html
+<meta name="inspirehub:prompt" content="THE ORIGINAL USER PROMPT VERBATIM">
+<meta name="inspirehub:title" content="LLM-GENERATED TITLE">
+<title>LLM-GENERATED TITLE</title>
+```
+
+### Rules:
+- **`inspirehub:prompt`**: Store the user's original prompt exactly as given. The server reads this on upload automatically — no manual input needed.
+- **`inspirehub:title`**: Generate a concise, descriptive title (under 60 chars) based on the content. This becomes the work title on InspireHub.
+- **`<title>`**: Must match `inspirehub:title`.
+- Title generation: Be creative but descriptive. "Neon City Skyline" not "HTML Page". The title should capture the essence of what was created.
+- These meta tags are the ONLY allowed comment-like content in `<head>`. They are NOT comments — they are standard HTML meta tags.
+
 ## Pre-Output Checklist
 
 Before saving the HTML file, verify:
@@ -92,11 +109,15 @@ Before saving the HTML file, verify:
 - [ ] Page boots to usable UI even if WebGL/Canvas fails
 - [ ] Single main script, single RAF loop (if applicable)
 - [ ] Distinctive visual design — not generic AI aesthetics
+- [ ] `inspirehub:prompt` meta tag present with original user prompt
+- [ ] `inspirehub:title` meta tag present with generated title
+- [ ] `<title>` matches `inspirehub:title`
 
 ## Workflow
 
 1. Read the user's prompt carefully. Identify intent, style, and constraints.
 2. Choose a bold aesthetic direction suited to the context.
-3. Generate the complete HTML document following all rules above.
-4. Run the pre-output checklist mentally.
-5. Save the file. Report the file path and a brief description of what was created.
+3. **Generate a descriptive title** for the work based on the content you're about to create.
+4. Generate the complete HTML document following all rules above, including the InspireHub metadata tags in `<head>`.
+5. Run the pre-output checklist mentally.
+6. Save the file. Report the file path, title, and a brief description of what was created.
