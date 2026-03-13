@@ -1,64 +1,108 @@
 # InspireHub Skills
 
-Agent Skills for Claude — folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks.
+**Create stunning web pages with AI. Publish them instantly.**
+
+InspireHub Skills is a collection of [Agent Skills](https://agentskills.io) that turn Claude into a full creative workflow — from idea to live webpage in seconds. No frameworks, no build tools, no deployment hassle.
+
+## What You Can Do
+
+**Describe it. Create it. Ship it.**
+
+```
+You: "Create a neon-lit cyberpunk portfolio with particle effects"
+  -> inspirehub-create generates a stunning single-page HTML
+  -> inspirehub-publish uploads and deploys it to your subdomain
+  -> Live at https://you.inspirehub.ai/cyberpunk-portfolio
+```
+
+## Skills
+
+### `inspirehub-create`
+
+Turn any prompt into a beautiful, self-contained HTML page.
+
+- Single-file output — works anywhere, no dependencies
+- Bold, distinctive design — not generic AI slop
+- Interactive experiences, landing pages, visualizations, art pieces
+- WebGL, Canvas, CSS animations — with automatic fallbacks
+- Metadata embedded for seamless publishing pipeline
+
+### `inspirehub-publish`
+
+Upload and publish HTML to [InspireHub](https://inspirehub.ai) in one command.
+
+- Auto-extracts title and description from HTML meta tags
+- Publishes to your personal subdomain (`you.inspirehub.ai/slug`)
+- Server-side cover image generation via headless screenshot
+- API key auth — works from any Claude Code session
+
+### `skill-creator`
+
+Build, test, and optimize your own skills with structured evaluation loops.
+
+## Quick Start
+
+### 1. Install
+
+Add this repo as a skill source in Claude Code, or copy individual skill folders to `.claude/skills/`.
+
+### 2. Create
+
+> "Create a landing page for my coffee shop with a warm, cozy aesthetic"
+
+Claude generates a complete HTML file with embedded styles, scripts, fonts, and animations.
+
+### 3. Publish
+
+> "Publish it to InspireHub"
+
+Your page goes live on your subdomain. First time? You'll be guided through API key setup.
+
+## How It Works
+
+```
+                  inspirehub-create              inspirehub-publish
+                  ================              ==================
+
+  User Prompt ──> Claude generates HTML ──> Upload via API ──> Live on subdomain
+                  (with embedded metadata)  (auto-extract       (pending review)
+                                             title, prompt,
+                                             model info)
+```
+
+**The two skills are independent.** `inspirehub-publish` works with any HTML file — not just ones from `inspirehub-create`. And `inspirehub-create` produces standard HTML you can use anywhere.
+
+## Configuration
+
+**For publishing**, you need an InspireHub API key:
+
+```bash
+# Option A: Environment variable
+export INSPIREHUB_API_KEY=ih_live_...
+
+# Option B: Config file
+mkdir -p ~/.inspirehub
+echo '{"api_key": "ih_live_..."}' > ~/.inspirehub/config.json
+```
+
+Generate your key at [inspirehub.ai/settings/api-keys](https://inspirehub.ai/settings/api-keys).
 
 ## Repository Structure
 
 ```
-skills/                    # Skill implementations
-├── <skill-name>/
-│   ├── SKILL.md           # Required: metadata + instructions
-│   ├── scripts/           # Optional: executable code
-│   ├── references/        # Optional: documentation
-│   └── assets/            # Optional: templates, resources
-spec/                      # Agent Skills specification reference
-template/                  # Skill template for creating new skills
+skills/
+├── inspirehub-create/     # HTML generation skill
+│   └── SKILL.md
+├── inspirehub-publish/    # Upload & publish skill
+│   ├── SKILL.md
+│   └── scripts/
+│       └── publish.py     # CLI helper (zero dependencies)
+template/                  # Starter template for new skills
 ```
 
-## Creating a Skill
+## Building Your Own Skills
 
-1. Copy `template/` to `skills/<your-skill-name>/`
-2. Edit `SKILL.md` with your skill's metadata and instructions
-3. Add scripts, references, or assets as needed
-
-### SKILL.md Format
-
-```markdown
----
-name: my-skill-name
-description: What this skill does and when to use it.
----
-
-# Instructions
-
-Step-by-step instructions for Claude to follow.
-```
-
-### Frontmatter Fields
-
-| Field           | Required | Description                                      |
-| --------------- | -------- | ------------------------------------------------ |
-| `name`          | Yes      | Lowercase, hyphens only. Max 64 chars.           |
-| `description`   | Yes      | What the skill does + when to use it. Max 1024.  |
-| `license`       | No       | License name or reference.                       |
-| `compatibility` | No       | Environment requirements. Max 500 chars.         |
-| `metadata`      | No       | Arbitrary key-value pairs.                       |
-| `allowed-tools` | No       | Space-delimited pre-approved tools.              |
-
-### Progressive Disclosure
-
-1. **Metadata** (~100 tokens): `name` and `description` loaded at startup
-2. **Instructions** (< 5000 tokens): Full `SKILL.md` body loaded on activation
-3. **Resources** (as needed): Files in `scripts/`, `references/`, `assets/` loaded on demand
-
-Keep `SKILL.md` under 500 lines. Move detailed reference material to separate files.
-
-## Naming Rules
-
-- Lowercase letters, numbers, and hyphens only
-- Must not start/end with a hyphen
-- No consecutive hyphens
-- Directory name must match `name` field
+Use the included `template/` or the `skill-creator` skill to build new skills. Each skill is a folder with a `SKILL.md` file — that's it. See the [Agent Skills Specification](https://agentskills.io/specification) for the full format.
 
 ## License
 
