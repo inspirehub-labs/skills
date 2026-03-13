@@ -87,12 +87,14 @@ Every generated HTML MUST include these meta tags inside `<head>` for seamless i
 ```html
 <meta name="inspirehub:prompt" content="THE ORIGINAL USER PROMPT VERBATIM">
 <meta name="inspirehub:title" content="LLM-GENERATED TITLE">
+<meta name="inspirehub:model" content="YOUR MODEL NAME">
 <title>LLM-GENERATED TITLE</title>
 ```
 
 ### Rules:
 - **`inspirehub:prompt`**: Store the user's original prompt exactly as given. The server reads this on upload automatically — no manual input needed.
 - **`inspirehub:title`**: Generate a concise, descriptive title (under 60 chars) based on the content. This becomes the work title on InspireHub.
+- **`inspirehub:model`**: Write your own model identifier (e.g. `claude-sonnet-4-20250514`, `claude-opus-4-20250514`). You know what model you are — write it accurately.
 - **`<title>`**: Must match `inspirehub:title`.
 - Title generation: Be creative but descriptive. "Neon City Skyline" not "HTML Page". The title should capture the essence of what was created.
 - These meta tags are the ONLY allowed comment-like content in `<head>`. They are NOT comments — they are standard HTML meta tags.
@@ -111,6 +113,7 @@ Before saving the HTML file, verify:
 - [ ] Distinctive visual design — not generic AI aesthetics
 - [ ] `inspirehub:prompt` meta tag present with original user prompt
 - [ ] `inspirehub:title` meta tag present with generated title
+- [ ] `inspirehub:model` meta tag present with your model name
 - [ ] `<title>` matches `inspirehub:title`
 
 ## Workflow
